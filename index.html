@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#00a992">
+<title>DumuChat.Site — Chat, Learn & Earn</title>
+<style>
+:root{--teal:#00a992;--mint:#4bd0a5;--ink:#09242b;--muted:#60777d;--line:#dce9e8;--bg:#f4fbf9;--white:#fff;--danger:#c44545;--shadow:0 12px 34px rgba(10,55,58,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center}.logo{height:44px;width:44px;border-radius:15px;background:linear-gradient(135deg,var(--teal),var(--mint));display:grid;place-items:center;color:white;font-size:24px;font-weight:800}.brand strong{display:block;font-size:19px;letter-spacing:-.5px}.brand small{color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px;align-items:center}.pill{border:0;border-radius:30px;padding:11px 17px;background:linear-gradient(110deg,var(--teal),var(--mint));color:white;font-weight:750}.ghost{background:white;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 13px}
+.layout{max-width:1120px;margin:0 auto;padding:22px 16px 100px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}
+.sidebar{position:sticky;top:84px;height:max-content;background:white;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+.navbtn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;color:#466067;padding:13px 12px;border-radius:13px;font-weight:650;margin:2px 0}
+.navbtn.active,.navbtn:hover{background:#e6f8f3;color:#008d79}.navicon{width:24px;text-align:center;font-size:18px}
+.main{min-width:0}.welcome{background:linear-gradient(120deg,#e2f8f2,#f8fffd);border:1px solid #d3eee6;border-radius:24px;padding:23px;margin-bottom:18px}
+.eyebrow{color:#008f7c;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.welcome h1{font-size:clamp(25px,5vw,38px);line-height:1.12;letter-spacing:-1.3px;margin:9px 0}.welcome p{color:var(--muted);line-height:1.6;margin:0}
+.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 2px}.pagehead h2{margin:0;font-size:24px;letter-spacing:-.6px}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow)}.statlabel{font-size:12px;color:var(--muted);font-weight:650}.statvalue{font-size:25px;font-weight:850;letter-spacing:-.8px;margin:7px 0 2px}.statfoot{font-size:11px;color:#008f7c}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.panel h3{margin:0 0 12px;font-size:17px}
+.progress{height:10px;border-radius:20px;background:#e8f0ef;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--mint));border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf2f1}.task:last-child{border:0}.taskicon{width:42px;height:42px;border-radius:14px;background:#e7f8f3;display:grid;place-items:center;font-size:20px}.taskinfo{flex:1}.taskinfo b{display:block;font-size:14px}.taskinfo small{color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--teal);color:white;font-weight:750}.btn.secondary{background:#e7f8f3;color:#008b78}.btn.outline{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:13px 14px;border-radius:13px;background:#fff8e7;border:1px solid #f2e4bd;color:#725b21;font-size:13px;line-height:1.5}.success{background:#e9f9f0;border-color:#ccebd8;color:#226443}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d5e3e1;border-radius:12px;padding:12px;background:#fbfefd;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #00a99218}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}
+.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:#e8f8f3;color:#008a76;font-weight:750}.amount{font-weight:850;color:#008c79}
+.chatbox{height:340px;overflow:auto;background:#f4faf8;border:1px solid var(--line);border-radius:15px;padding:12px}.bubble{max-width:82%;padding:10px 12px;border-radius:15px;background:white;margin:8px 0;box-shadow:0 3px 10px #0b393b0a;font-size:13px}.bubble.me{margin-left:auto;background:#dff7ee}.chatinput{display:flex;gap:8px;margin-top:10px}.chatinput input{flex:1}
+.bottomnav{display:none;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:20;padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}.bottomnav button{border:0;background:transparent;color:#6c8285;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px}.bottomnav button.active{color:#009b85;font-weight:800}.bottomnav span{font-size:19px}
+.overlay{position:fixed;inset:0;background:#06272b88;z-index:50;display:grid;place-items:center;padding:16px}.modal{background:white;border-radius:22px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 70px #001b1d55}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions>*{flex:1}
+.footer{text-align:center;color:#8aa0a2;font-size:11px;padding:18px}
+@media(max-width:760px){.layout{display:block;padding:14px 13px 95px}.sidebar{display:none}.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:1/-1}.topbar{padding:11px 13px}.brand strong{font-size:17px}.top-actions .pill{padding:10px 12px}.bottomnav{display:flex}.welcome{padding:19px}.pagehead{margin-top:17px}}
+@media(max-width:390px){.cards{gap:8px}.card{padding:13px}.statvalue{font-size:21px}.brand small{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">◎</div><div><strong>DumuChat.Site</strong><small>Chat • Connect • Learn • Review</small></div></div>
+  <div class="top-actions"><button class="ghost" id="accountBtn">Sign in</button><button class="pill" id="joinBtn">Join Now</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <section class="welcome">
+      <div class="eyebrow">A global community for conversations and reviews</div>
+      <h1>Chat with the world.<br><span style="color:#00a992">Share Kiswahili.</span> Earn fairly.</h1>
+      <p>Complete eligible activities, connect with language learners and track approved rewards in one place.</p>
+    </section>
+
+    <section class="page active" id="dashboard">
+      <div class="pagehead"><h2>Dashboard</h2><span class="badge" id="statusBadge">Preview account</span></div>
+      <div class="cards">
+        <div class="card"><div class="statlabel">Available balance</div><div class="statvalue" id="balanceStat">KSh 0</div><div class="statfoot">Approved rewards only</div></div>
+        <div class="card"><div class="statlabel">Total earned</div><div class="statvalue" id="earnedStat">KSh 0</div><div class="statfoot">Across all activities</div></div>
+        <div class="card"><div class="statlabel">Withdrawal target</div><div class="statvalue">KSh 2,500</div><div class="statfoot">Minimum request amount</div></div>
+      </div>
+      <div class="panel">
+        <div class="row"><h3>Withdrawal progress</h3><b id="progressText">0%</b></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <p class="muted small" id="progressHint">Earn KSh 2,500 in approved rewards to become eligible to request a withdrawal.</p>
+      </div>
+      <div class="panel">
+        <h3>Ways to participate</h3>
+        <div class="task"><div class="taskicon">💬</div><div class="taskinfo"><b>International chatting</b><small>Practice conversation with verified language learners.</small></div><button class="btn secondary" data-go="chat">Open</button></div>
+        <div class="task"><div class="taskicon">🎓</div><div class="taskinfo"><b>Teach Kiswahili</b><small>Offer language help when a genuine learner is available.</small></div><button class="btn secondary" data-go="chat">Open</button></div>
+        <div class="task"><div class="taskicon">📝</div><div class="taskinfo"><b>Surveys</b><small>Take eligible surveys from participating providers.</small></div><button class="btn secondary" data-go="surveys">Open</button></div>
+        <div class="task"><div class="taskicon">🏨</div><div class="taskinfo"><b>Hotel reviews</b><small>Submit honest reviews only for places you have actually visited.</small></div><button class="btn secondary" data-go="hotels">Open</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="surveys">
+      <div class="pagehead"><h2>Surveys</h2><span class="badge">Opportunities</span></div>
+      <div class="notice">These are sample listings for the prototype. No survey provider is connected yet, so no reward is payable from these examples.</div>
+      <div class="panel">
+        <div class="task"><div class="taskicon">📱</div><div class="taskinfo"><b>Mobile internet experience</b><small>Estimated 5–8 minutes • Sample listing</small></div><span class="amount">KSh 80*</span></div>
+        <div class="task"><div class="taskicon">🛍️</div><div class="taskinfo"><b>Shopping habits questionnaire</b><small>Estimated 8–10 minutes • Sample listing</small></div><span class="amount">KSh 120*</span></div>
+        <div class="task"><div class="taskicon">🌍</div><div class="taskinfo"><b>Language learning preferences</b><small>Estimated 4–6 minutes • Sample listing</small></div><span class="amount">KSh 60*</span></div>
+        <p class="small muted">*Illustrative amounts only. Actual rates depend on a verified provider and completed eligibility checks.</p>
+      </div>
+    </section>
+
+    <section class="page" id="hotels">
+      <div class="pagehead"><h2>Hotel Reviews</h2><span class="badge">Honest reviews</span></div>
+      <div class="notice">Only review hotels you have genuinely visited or used. DumuChat must obtain hotel/partner approval before offering paid review campaigns.</div>
+      <div class="panel">
+        <h3>Submit a review</h3>
+        <form id="hotelForm">
+          <label>Hotel or property name</label><input required placeholder="Enter the hotel name">
+          <label>City / location</label><input required placeholder="e.g. Mombasa">
+          <label>Your rating</label><select required><option value="">Choose a rating</option><option>5 — Excellent</option><option>4 — Very good</option><option>3 — Good</option><option>2 — Fair</option><option>1 — Poor</option></select>
+          <label>Your honest experience</label><textarea required rows="4" placeholder="Describe your actual experience..."></textarea>
+          <p class="small muted">Submissions in this demo are not sent to a hotel or paid.</p>
+          <button class="btn" type="submit">Save sample review</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="chat">
+      <div class="pagehead"><h2>Chatting & Kiswahili</h2><span class="badge">Chat preview</span></div>
+      <div class="notice">This is a local chat preview, not a live connection to foreigners. A production version needs verified users, moderation, reporting and secure real-time messaging.</div>
+      <div class="panel">
+        <div class="row"><div><b>Language exchange room</b><div class="small muted">Sample conversation</div></div><span class="badge">Demo</span></div>
+        <div class="chatbox" id="chatbox"><div class="bubble">Hello! I am learning Kiswahili. Can you teach me how to say “How are you?”</div><div class="bubble me">You can say “Habari yako?”</div><div class="bubble">Asante! What does “karibu” mean?</div></div>
+        <form class="chatinput" id="chatForm"><input id="chatMessage" placeholder="Write a sample message..." required><button class="btn">Send</button></form>
+      </div>
+    </section>
+
+    <section class="page" id="wallet">
+      <div class="pagehead"><h2>My Wallet</h2><span class="badge">KES</span></div>
+      <div class="cards">
+        <div class="card"><div class="statlabel">Available balance</div><div class="statvalue" id="walletBalance">KSh 0</div></div>
+        <div class="card"><div class="statlabel">Minimum withdrawal</div><div class="statvalue">KSh 2,500</div></div>
+        <div class="card"><div class="statlabel">Transaction fee</div><div class="statvalue">5%</div><div class="statfoot">Shown before confirmation</div></div>
+      </div>
+      <div class="panel">
+        <h3>Withdrawal calculator</h3>
+        <p class="muted small">At the 5% proposed fee, a KSh2,500 withdrawal would have a KSh125 fee and KSh2,375 net payout, before any additional payment-provider charges.</p>
+        <label>Withdrawal amount (KES)</label><input id="withdrawAmount" type="number" min="2500" step="1" value="2500">
+        <div class="row" style="margin:12px 0"><span class="muted">Transaction fee (5%)</span><b id="feeValue">KSh 125</b></div>
+        <div class="row" style="margin:12px 0"><span class="muted">Estimated amount to receive</span><b class="amount" id="netValue">KSh 2,375</b></div>
+        <button class="btn" id="withdrawBtn">Request withdrawal</button>
+        <p class="small muted">A withdrawal request will only work after a real payment provider, identity checks and payout operations are connected.</p>
+      </div>
+      <div class="panel"><h3>Wallet activity</h3><p class="muted small" id="activityEmpty">No approved earnings or withdrawal records yet.</p><div id="activityList"></div></div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="pagehead"><h2>My Profile</h2><span class="badge" id="profileStatus">Not registered</span></div>
+      <div class="panel">
+        <h3>Personal details</h3>
+        <form id="profileForm">
+          <div class="formgrid">
+            <div><label>Full name</label><input id="fullName" placeholder="Your name" required></div>
+            <div><label>Country</label><select id="country"><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Ghana</option><option>Nigeria</option><option>Other</option></select></div>
+            <div class="full"><label>Email address</label><input id="email" type="email" placeholder="you@example.com" required></div>
+            <div class="full"><label>Preferred payout method</label><select id="payout"><option>M-Pesa</option><option>Bank transfer</option><option>Other (to be confirmed)</option></select></div>
+          </div>
+          <button class="btn" type="submit">Save profile on this device</button>
+        </form>
+      </div>
+      <div class="panel"><h3>Account activation</h3><div class="row"><span>One-time activation fee</span><b>KSh 100</b></div><p class="small muted">Activation is not connected to a payment gateway in this prototype. Do not send money to a personal number. A verified business payment account and server-side confirmation must be configured before launch.</p><button class="btn secondary" id="activationBtn">View activation information</button></div>
+    </section>
+    <div class="footer">DumuChat.Site • Prototype build • Demo information only</div>
+  </main>
+</div>
+<nav class="bottomnav" id="bottomnav"></nav>
+
+<div class="overlay hidden" id="modal">
+  <div class="modal">
+    <h2 id="modalTitle">Welcome to DumuChat</h2>
+    <p id="modalText">Create your account to get started.</p>
+    <div id="modalFields"></div>
+    <div class="modal-actions"><button class="btn outline" id="modalCancel">Close</button><button class="btn" id="modalConfirm">Continue</button></div>
+  </div>
+</div>
+<script>
+const navItems=[["dashboard","▦","Dashboard"],["surveys","▤","Surveys"],["chat","✉","Chatting"],["hotels","⌂","Hotel Reviews"],["wallet","▣","Wallet"],["profile","♙","Profile"]];
+let state={name:"",email:"",country:"Kenya",payout:"M-Pesa",balance:0,earned:0,activity:[],registered:false};
+try{const saved=JSON.parse(localStorage.getItem("dumuDemo"));if(saved)state={...state,...saved}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("dumuDemo",JSON.stringify(state));renderStats()}
+function money(n){return "KSh "+Number(n||0).toLocaleString("en-KE",{maximumFractionDigits:2})}
+function navMarkup(){return navItems.map(([id,ic,label])=>`<button class="navbtn ${id==="dashboard"?"active":""}" data-go="${id}"><span class="navicon">${ic}</span>${label}</button>`).join("")}
+$("sidebar").innerHTML=navMarkup();
+$("bottomnav").innerHTML=navItems.map(([id,ic,label])=>`<button class="${id==="dashboard"?"active":""}" data-go="${id}"><span>${ic}</span>${label==="Hotel Reviews"?"Hotels":label}</button>`).join("");
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function renderStats(){ $("balanceStat").textContent=money(state.balance);$("walletBalance").textContent=money(state.balance);$("earnedStat").textContent=money(state.earned);const pct=Math.min(100,state.balance/2500*100);$("progressBar").style.width=pct+"%";$("progressText").textContent=Math.floor(pct)+"%";$("progressHint").textContent=state.balance>=2500?"You have reached the minimum withdrawal threshold.":"You need "+money(2500-state.balance)+" more in approved rewards to reach the threshold."; $("statusBadge").textContent=state.registered?"Profile saved":"Preview account";$("profileStatus").textContent=state.registered?"Profile saved":"Not registered";$("activityEmpty").classList.toggle("hidden",state.activity.length>0);$("activityList").innerHTML=state.activity.map(a=>`<div class="task"><div class="taskinfo"><b>${a.title}</b><small>${a.date}</small></div><b>${a.amount}</b></div>`).join("");}
+function modal(title,desc,fields,confirm){$("modalTitle").textContent=title;$("modalText").textContent=desc;$("modalFields").innerHTML=fields;$("modal").classList.remove("hidden");$("modalConfirm").onclick=()=>{confirm();$("modal").classList.add("hidden")}}
+$("modalCancel").onclick=()=>$("modal").classList.add("hidden");
+function openJoin(){modal("Join DumuChat.Site","Create a profile to explore the prototype. No payment is taken here.",'<label>Full name</label><input id="joinName" placeholder="Your full name"><label>Email</label><input id="joinEmail" type="email" placeholder="you@example.com">',()=>{const n=$("joinName").value.trim(),em=$("joinEmail").value.trim();if(!n||!em){alert("Enter your name and email.");return}state.name=n;state.email=em;state.registered=true;save();$("fullName").value=n;$("email").value=em;go("dashboard")})}
+$("joinBtn").onclick=openJoin;$("accountBtn").onclick=()=>state.registered?go("profile"):openJoin();
+$("profileForm").onsubmit=e=>{e.preventDefault();state.name=$("fullName").value;state.email=$("email").value;state.country=$("country").value;state.payout=$("payout").value;state.registered=true;save();alert("Profile saved on this device only.")};
+$("activationBtn").onclick=()=>modal("One-time activation — KSh 100","The intended activation fee is KSh 100, payable once. This prototype does not accept payments. Before collecting any fee, configure a registered business paybill/till, a secure payment gateway, server-side payment verification, receipts and a clear refund policy.",'<div class="notice">Demo only — no payment will be initiated and no account will be activated by this button.</div>',()=>{});
+$("hotelForm").onsubmit=e=>{e.preventDefault();alert("Sample review saved for this demo. It has not been sent to a hotel and earns no money.");e.target.reset()};
+$("chatForm").onsubmit=e=>{e.preventDefault();const val=$("chatMessage").value.trim();if(!val)return;const el=document.createElement("div");el.className="bubble me";el.textContent=val;$("chatbox").appendChild(el);$("chatMessage").value="";$("chatbox").scrollTop=$("chatbox").scrollHeight};
+function calc(){let n=Math.max(0,Number($("withdrawAmount").value)||0);$("feeValue").textContent=money(n*.05);$("netValue").textContent=money(n*.95);$("withdrawBtn").disabled=n<2500||n>state.balance}
+$("withdrawAmount").addEventListener("input",calc);$("withdrawBtn").onclick=()=>{calc();if(Number($("withdrawAmount").value)>state.balance){alert("Your available balance is not enough.");return}modal("Withdrawal is not connected","Your balance is only a demo balance. Real withdrawals require verified earnings, identity checks, a payment provider and server-side processing. No withdrawal has been submitted.",'<div class="notice">Proposed fee: 5%. Minimum withdrawal: KSh 2,500. The displayed 5% fee is calculated before any external provider charges.</div>',()=>{})};
+renderStats();calc();
+</script>
+</body>
+</html>
